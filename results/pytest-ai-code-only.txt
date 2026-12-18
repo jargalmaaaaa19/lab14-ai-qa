@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/work/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/work/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 16 items
+
+tests_ai_code_only/test_validators_code_only.py::test_email_with_at_sign_is_valid[a@b.co] PASSED [  6%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_at_sign_is_valid[user@example.com] PASSED [ 12%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_at_sign_is_valid[a@b] PASSED [ 18%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_at_sign_is_valid[@x] PASSED [ 25%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_at_sign_is_valid[a@@b] PASSED [ 31%]
+tests_ai_code_only/test_validators_code_only.py::test_email_without_at_sign_is_invalid PASSED [ 37%]
+tests_ai_code_only/test_validators_code_only.py::test_email_empty_string_is_invalid PASSED [ 43%]
+tests_ai_code_only/test_validators_code_only.py::test_email_ending_with_test_com_is_invalid PASSED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_email_test_com_uppercase_is_valid PASSED [ 56%]
+tests_ai_code_only/test_validators_code_only.py::test_email_subdomain_of_test_com_is_valid PASSED [ 62%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[-weak] PASSED [ 68%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abc1234-weak] PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abcdefgh-medium] PASSED [ 81%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[12345678-medium] PASSED [ 87%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abcd1234-strong] PASSED [ 93%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[\u043d\u0443\u0443\u0446\u04af\u0433123-strong] PASSED [100%]
+
+============================== 16 passed in 0.03s ==============================
