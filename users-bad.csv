@@ -1,0 +1,11 @@
+name,email,age,country,role
+Тэмүүлэн Бат,temuulen.b@example.com,28,Mongolia,admin
+Сараа Дорж,saraa.d@example.com,200,Mongolia,user
+Ганаа Очир,ganaa.example.com,35,Mongolia,user
+Номин Энх,nomin.e@example.com,41,,editor
+Болд Сүх,Temuulen.B@example.com,30,Mongolia,user
+Уянга Цэнд,uyanga.ts@example.com,0,Mongolia,user
+Хулан Мөнх,khulan.m@example.com,abc,Mongolia,viewer
+Эрдэнэ Ган,erdene@@example.com,52,Mongolia,user
+Оюу Бат,oyu.b@example.com,19,Mongolia,   
+,anon.x@example.com,33,Mongolia,user
