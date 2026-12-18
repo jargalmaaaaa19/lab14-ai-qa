@@ -1,0 +1,4 @@
+(unit_id, job_title, education) — анхны       k=1 мөр:  61   хамгийн бага k: 1
+(unit_id, job_title) — education хассан       k=1 мөр:   2   хамгийн бага k: 1
+(unit type, job_title, education)             k=1 мөр:   6   хамгийн бага k: 1
+(unit_id, job group) — education хассан       k=1 мөр:   0   хамгийн бага k: 19
