@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/work/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/work/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 27 items
+
+tests_ai/test_validators.py::test_email_valid_addresses[a@b.co] PASSED   [  3%]
+tests_ai/test_validators.py::test_email_valid_addresses[user@example.com] PASSED [  7%]
+tests_ai/test_validators.py::test_email_valid_addresses[first.last@mail.example.mn] PASSED [ 11%]
+tests_ai/test_validators.py::test_email_valid_addresses[x@sub.domain.org] PASSED [ 14%]
+tests_ai/test_validators.py::test_email_no_at_sign PASSED                [ 18%]
+tests_ai/test_validators.py::test_email_two_at_signs PASSED              [ 22%]
+tests_ai/test_validators.py::test_email_double_at_adjacent PASSED        [ 25%]
+tests_ai/test_validators.py::test_email_domain_without_dot PASSED        [ 29%]
+tests_ai/test_validators.py::test_email_dot_only_before_at PASSED        [ 33%]
+tests_ai/test_validators.py::test_email_empty_local_part PASSED          [ 37%]
+tests_ai/test_validators.py::test_email_test_com_rejected PASSED         [ 40%]
+tests_ai/test_validators.py::test_email_test_com_uppercase_rejected PASSED [ 44%]
+tests_ai/test_validators.py::test_email_similar_domain_accepted PASSED   [ 48%]
+tests_ai/test_validators.py::test_email_empty_string PASSED              [ 51%]
+tests_ai/test_validators.py::test_email_dot_right_after_at PASSED        [ 55%]
+tests_ai/test_validators.py::test_password_weak_shorter_than_8[] PASSED  [ 59%]
+tests_ai/test_validators.py::test_password_weak_shorter_than_8[a] PASSED [ 62%]
+tests_ai/test_validators.py::test_password_weak_shorter_than_8[abc12] PASSED [ 66%]
+tests_ai/test_validators.py::test_password_weak_shorter_than_8[abcd123] PASSED [ 70%]
+tests_ai/test_validators.py::test_password_boundary_7_vs_8 PASSED        [ 74%]
+tests_ai/test_validators.py::test_password_medium_letters_only PASSED    [ 77%]
+tests_ai/test_validators.py::test_password_medium_digits_only PASSED     [ 81%]
+tests_ai/test_validators.py::test_password_medium_symbols_only PASSED    [ 85%]
+tests_ai/test_validators.py::test_password_strong_letter_and_digit PASSED [ 88%]
+tests_ai/test_validators.py::test_password_strong_with_symbols PASSED    [ 92%]
+tests_ai/test_validators.py::test_password_strong_cyrillic_letters PASSED [ 96%]
+tests_ai/test_validators.py::test_password_long_weak_letters_is_medium_not_strong PASSED [100%]
+
+============================== 27 passed in 0.04s ==============================
