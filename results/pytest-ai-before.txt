@@ -1,0 +1,103 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/work/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/work/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 27 items
+
+tests_ai/test_validators.py::test_email_valid_addresses[a@b.co] PASSED   [  3%]
+tests_ai/test_validators.py::test_email_valid_addresses[user@example.com] PASSED [  7%]
+tests_ai/test_validators.py::test_email_valid_addresses[first.last@mail.example.mn] PASSED [ 11%]
+tests_ai/test_validators.py::test_email_valid_addresses[x@sub.domain.org] PASSED [ 14%]
+tests_ai/test_validators.py::test_email_no_at_sign PASSED                [ 18%]
+tests_ai/test_validators.py::test_email_two_at_signs FAILED              [ 22%]
+tests_ai/test_validators.py::test_email_double_at_adjacent FAILED        [ 25%]
+tests_ai/test_validators.py::test_email_domain_without_dot FAILED        [ 29%]
+tests_ai/test_validators.py::test_email_dot_only_before_at FAILED        [ 33%]
+tests_ai/test_validators.py::test_email_empty_local_part FAILED          [ 37%]
+tests_ai/test_validators.py::test_email_test_com_rejected PASSED         [ 40%]
+tests_ai/test_validators.py::test_email_test_com_uppercase_rejected FAILED [ 44%]
+tests_ai/test_validators.py::test_email_similar_domain_accepted PASSED   [ 48%]
+tests_ai/test_validators.py::test_email_empty_string PASSED              [ 51%]
+tests_ai/test_validators.py::test_email_dot_right_after_at FAILED        [ 55%]
+tests_ai/test_validators.py::test_password_weak_shorter_than_8[] PASSED  [ 59%]
+tests_ai/test_validators.py::test_password_weak_shorter_than_8[a] PASSED [ 62%]
+tests_ai/test_validators.py::test_password_weak_shorter_than_8[abc12] PASSED [ 66%]
+tests_ai/test_validators.py::test_password_weak_shorter_than_8[abcd123] PASSED [ 70%]
+tests_ai/test_validators.py::test_password_boundary_7_vs_8 PASSED        [ 74%]
+tests_ai/test_validators.py::test_password_medium_letters_only PASSED    [ 77%]
+tests_ai/test_validators.py::test_password_medium_digits_only PASSED     [ 81%]
+tests_ai/test_validators.py::test_password_medium_symbols_only PASSED    [ 85%]
+tests_ai/test_validators.py::test_password_strong_letter_and_digit PASSED [ 88%]
+tests_ai/test_validators.py::test_password_strong_with_symbols PASSED    [ 92%]
+tests_ai/test_validators.py::test_password_strong_cyrillic_letters PASSED [ 96%]
+tests_ai/test_validators.py::test_password_long_weak_letters_is_medium_not_strong PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_email_two_at_signs ____________________________
+
+    def test_email_two_at_signs():
+>       assert is_valid_email("a@b@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@example.com')
+
+tests_ai/test_validators.py:29: AssertionError
+________________________ test_email_double_at_adjacent _________________________
+
+    def test_email_double_at_adjacent():
+>       assert is_valid_email("a@@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@example.com')
+
+tests_ai/test_validators.py:33: AssertionError
+________________________ test_email_domain_without_dot _________________________
+
+    def test_email_domain_without_dot():
+>       assert is_valid_email("user@localhost") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@localhost')
+
+tests_ai/test_validators.py:38: AssertionError
+________________________ test_email_dot_only_before_at _________________________
+
+    def test_email_dot_only_before_at():
+>       assert is_valid_email("first.last@example") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@example')
+
+tests_ai/test_validators.py:42: AssertionError
+_________________________ test_email_empty_local_part __________________________
+
+    def test_email_empty_local_part():
+>       assert is_valid_email("@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai/test_validators.py:47: AssertionError
+____________________ test_email_test_com_uppercase_rejected ____________________
+
+    def test_email_test_com_uppercase_rejected():
+        # Домэйн нэр том/жижиг үсэг ялгадаггүй (DNS) — TEST.COM нь test.com
+>       assert is_valid_email("A@TEST.COM") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('A@TEST.COM')
+
+tests_ai/test_validators.py:57: AssertionError
+________________________ test_email_dot_right_after_at _________________________
+
+    def test_email_dot_right_after_at():
+        # "a@.com" — домэйн нэрийн хэсэг хоосон
+>       assert is_valid_email("a@.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@.com')
+
+tests_ai/test_validators.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_two_at_signs - AssertionError:...
+FAILED tests_ai/test_validators.py::test_email_double_at_adjacent - Assertion...
+FAILED tests_ai/test_validators.py::test_email_domain_without_dot - Assertion...
+FAILED tests_ai/test_validators.py::test_email_dot_only_before_at - Assertion...
+FAILED tests_ai/test_validators.py::test_email_empty_local_part - AssertionEr...
+FAILED tests_ai/test_validators.py::test_email_test_com_uppercase_rejected - ...
+FAILED tests_ai/test_validators.py::test_email_dot_right_after_at - Assertion...
+========================= 7 failed, 20 passed in 0.09s =========================
